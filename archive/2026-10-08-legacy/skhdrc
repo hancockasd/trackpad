@@ -1,0 +1,34 @@
+# skhdrc — Magic Trackpad 快捷键配置
+#
+# 安装位置: ~/.config/skhd/skhdrc
+# 两台 Mac 用同一份文件
+#
+# 加载方式:
+#   skhd --start-service   # 首次启动（会弹辅助功能授权弹窗，点允许）
+#   skhd --reload          # 修改配置后重载
+#
+# ── 快捷键 ───────────────────────────────────────────────
+#
+#   Cmd + {  →  触控板切到 Mac mini
+#   Cmd + }  →  触控板切到 MacBook Air
+#
+#   在任意一台 Mac 上按都有效：
+#   - 在 Air 上按 Cmd+{：Air 释放触控板，mini 抢过去
+#   - 在 mini 上按 Cmd+}：mini 释放触控板，Air 抢过去
+#   - 在 Air 上按 Cmd+}：触控板本来就在 Air，直接退出（no-op）
+#
+# ── skhd 里 { 和 } 的写法 ────────────────────────────────
+# skhd 用键名，不能直接写 { }，要写对应的键：
+#   {  →  0x21  （就是 [ 键，加 Shift 才是 {，但 skhd 识别键符号不是字符）
+#   }  →  0x1E  （就是 ] 键，加 Shift 才是 }）
+# 所以 Cmd+{ 在 skhd 里写成 cmd + shift - 0x21（即 Cmd+Shift+[）
+#             Cmd+} 写成 cmd + shift - 0x1E（即 Cmd+Shift+]）
+#
+# 实际触发 launchctl kickstart 而非直接运行脚本，原因见 blueutil issue #80：
+# 直接起的 shell 缺 Bluetooth 权限，launchd 上下文能绕过这个限制。
+
+# Cmd + { → 切到 mini
+cmd + shift - 0x21 : launchctl kickstart -k gui/$(id -u) com.user.grab-trackpad-mini
+
+# Cmd + } → 切到 Air
+cmd + shift - 0x1E : launchctl kickstart -k gui/$(id -u) com.user.grab-trackpad-air

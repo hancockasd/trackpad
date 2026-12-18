@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.grab-trackpad</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-c</string>
+        <string>exec "$HOME/bin/grab-trackpad.sh"</string>
+    </array>
+
+    <!-- 按需触发，不要开机自启 -->
+    <!-- 用法: launchctl kickstart -k gui/$(id -u)/com.user.grab-trackpad -->
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/Shared/grab-trackpad-out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/Shared/grab-trackpad-err.log</string>
+
+    <!-- launchd 环境里 PATH 极简，显式补全 Homebrew 路径 -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+</dict>
+</plist>
